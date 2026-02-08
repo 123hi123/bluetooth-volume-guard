@@ -1,0 +1,14 @@
+[Unit]
+Description=Bluetooth Volume Guard（藍牙耳機音量保護）
+Documentation=https://github.com/123hi123/bluetooth-volume-guard
+After=pipewire.service pulseaudio.service
+
+[Service]
+Type=simple
+# 注意：請將路徑改成你的用戶名
+ExecStart=%h/.local/bin/bluetooth-volume-guard.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
